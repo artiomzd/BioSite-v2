@@ -1,0 +1,63 @@
+/* Keep the three Webamp panels docked inside the 4:3 window manager. */
+#winamp {
+  width: 275px;
+  max-height: 100%;
+  background: #232335;
+  box-shadow: 2px 3px 1px #0005;
+  color: #fff;
+}
+#player { position: relative; width: 275px; }
+#player [role=button]:focus-visible { outline: 1px dotted white; outline-offset: -1px; }
+#player #webamp .window { position: relative !important; }
+#player #webamp { position: relative !important; width: 100%; height: auto; }
+#player #webamp > div > div:has(> div[style*="translate("]) {
+  display: flex;
+  flex-direction: column;
+  height: auto !important;
+}
+#player #webamp > div > div > div[style*="translate("] {
+  position: relative !important;
+  transform: none !important;
+  flex: none;
+}
+#player #webamp > div > div > div:has(#main-window) { order: 1; }
+#player #webamp > div > div > div:has(#equalizer-window) { order: 2; }
+#player #webamp > div > div > div:has(#playlist-window) { order: 3; }
+#player .draggable { touch-action: none; }
+#player #playlist-resize-target { display: none; }
+#player #webamp .doubled { transform: none !important; }
+.amp-buttons {
+  border: 1px solid #06060b;
+  background: linear-gradient(115deg,#35354a,#27273b 70%,#404058);
+  padding: 4px 7px;
+  box-shadow: inset 1px 1px #757589, inset -1px -1px #151524;
+  display: flex; align-items: center; gap: 5px;
+}
+#desktop .amp-buttons button {
+  font: bold 10px/1 Arial, sans-serif;
+  letter-spacing: .35px;
+  color: #dddde9;
+  text-shadow: 1px 1px #171725;
+  flex: 1;
+  background: linear-gradient(#484861, #323244);
+  box-shadow: inset 1px 1px #86869a, inset -1px -1px #11111d;
+  height: 20px;
+  display: flex; justify-content: center; align-items: center;
+  text-transform: uppercase; gap: 5px;
+}
+#desktop .amp-buttons button:active { box-shadow: inset 1px 1px #090916, inset -1px -1px #757589; }
+#desktop .amp-buttons button:hover { color: #fff; }
+.amp-buttons span { color: #78fd69; font-size: 15px; }
+@container desk (height < 440px) {
+  #player {
+    max-height: calc(100cqh - var(--task-height) - 30px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+  }
+  #player #webamp > div > div > div[style*="translate("],
+  #player .draggable { touch-action: pan-y !important; }
+  #player #webamp :is(#title-bar,.equalizer-top,.playlist-top,.playlist-top *) {
+    touch-action: none !important;
+  }
+}

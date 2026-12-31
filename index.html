@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000080">
+  <meta name="description" content="Личный рабочий стол zvezdochkin. Обо мне, друзья и музыка.">
+  <title>zvezdochkin bio</title>
+  <link rel="icon" href="assets/WebSite/icons/donchan.png">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/profile.css">
+  <link rel="stylesheet" href="assets/webamp/desktop.css">
+  <script defer src="config/offline.js"></script>
+  <script defer src="js/profile.js"></script>
+  <script defer src="js/windows.js"></script>
+  <script defer src="js/webamp-init.js"></script>
+  <script defer src="js/app.js"></script>
+  <script defer src="assets/webamp/webamp.bundle.min.js"></script>
+</head>
+<body>
+  <main id="desktop-container" aria-label="zvezdochkin’s desktop">
+    <div id="wallpaper" aria-hidden="true"><img alt=""><img alt=""></div>
+    <div id="desktop">
+      <div id="work-area">
+        <nav id="shortcuts" aria-label="Desktop shortcuts"></nav>
+        <nav id="desktop-menu" class="menu raised" aria-label="Desktop options" hidden>
+          <button id="next-paper">Next wallpaper</button>
+          <hr>
+          <button data-open="display">Properties</button>
+        </nav>
+
+        <section id="explorer" data-title="zvezda.chan — Microsoft Internet Explorer" data-icon="explorer" data-maximize>
+          <div class="ie-controls">
+            <div class="ie-commands">
+              <span class="grip"></span>
+              <button data-nav="back" title="Back"><img alt="" src="assets/WebSite/icons/back-20.png"><span>Back</span></button>
+              <button data-nav="forward" title="Forward"><img alt="" src="assets/WebSite/icons/forward-20.png"><span>Forward</span></button>
+              <span class="divider"></span>
+              <button data-nav="refresh" title="Refresh"><img alt="" src="assets/WebSite/icons/refresh-20.png"><span>Refresh</span></button>
+              <button data-nav="home" title="Home"><img alt="" src="assets/WebSite/icons/home-20.png"><span>Home</span></button>
+              <span class="divider"></span>
+              <button data-nav="search" title="Search"><img alt="" src="assets/WebSite/icons/search-20.png"><span>Search</span></button>
+              <button data-nav="favorites" title="Favorites"><img alt="" src="assets/WebSite/icons/favorites-20.png"><span>Favorites</span></button>
+              <div class="ie-flag"><img src="assets/WebSite/icons/windows.png" alt=""></div>
+            </div>
+            <div class="address-bar">
+              <span class="grip"></span><label for="address">A<u>d</u>dress</label>
+              <div class="address sunken">
+                <img alt="" src="assets/WebSite/icons/explorer-16.png">
+                <input id="address" readonly aria-label="Local address" value="zvezda.chan/@zvezdochkin">
+                <button data-nav="favorites" class="arrow-button raised" title="Show favorites" aria-label="Show favorites"></button>
+              </div>
+              <button data-nav="home" class="ie-go"><img alt="" src="assets/WebSite/icons/forward-20.png">Go</button>
+            </div>
+            <nav id="favorites-menu" class="raised menu" aria-label="Favorites" hidden></nav>
+          </div>
+          <div id="profile-root" class="sunken"></div>
+          <div class="statusbar"><span id="ie-status">Done</span><span><img src="assets/WebSite/icons/globe-16.png" alt="">Internet</span></div>
+        </section>
+
+        <section id="system" data-icon="computer" data-title="System Properties">
+          <div class="tabs">
+            <div role="tablist" aria-label="System properties">
+              <button role="tab" id="general-tab" aria-controls="general" aria-selected="true">General</button>
+              <button role="tab" id="hardware-tab" aria-controls="hardware" aria-selected="false">Device Manager</button>
+            </div>
+            <div class="tab-panel system-info" id="general" role="tabpanel" aria-labelledby="general-tab">
+              <div class="machine-art"><img alt="" src="assets/WebSite/icons/computer.png"></div>
+              <div>
+                <h2>System</h2>
+                <p>Windows 98</p>
+                <h2>Registered to</h2>
+                <p class="registered-name">zvezdochkin</p>
+                <h2>Computer</h2>
+                <p>AMD Ryzen 7 5700X<br>NVIDIA GeForce RTX 3060<br>32 GB DDR4 3200 MHz<br>MSI MPG B550 Gaming Plus (MS-7C56)</p>
+              </div>
+            </div>
+            <div class="tab-panel" id="hardware" role="tabpanel" aria-labelledby="hardware-tab" hidden>
+              <div class="device-tree sunken">
+                <strong><img alt="" src="assets/WebSite/icons/computer-16.png"> My Computer</strong>
+                <details open><summary>Display adapters</summary>NVIDIA GeForce RTX 3060</details>
+                <details open><summary>Processors</summary>AMD Ryzen 7 5700X</details>
+                <details open><summary>Memory</summary>32 GB DDR4 3200 MHz</details>
+                <details open><summary>Motherboard</summary>MSI MPG B550 Gaming Plus (MS-7C56)</details>
+              </div>
+            </div>
+          </div>
+          <div class="dialog-buttons"><button class="ui-button" data-action="close">OK</button></div>
+        </section>
+
+        <section id="display" data-title="Display Properties" data-icon="display">
+          <div class="tabs">
+            <div class="tab-heading">Background</div>
+            <div class="tab-panel">
+              <div class="monitor"><div><img id="preview" alt="Wallpaper preview"></div></div>
+              <label for="paper-list">Wallpaper</label>
+              <select id="paper-list" class="sunken" size="3"></select>
+              <label class="check-line"><input type="checkbox" id="rotate" checked> Change wallpaper every 5 minutes</label>
+            </div>
+          </div>
+          <div class="dialog-buttons">
+            <button class="ui-button" id="save-paper">OK</button>
+            <button class="ui-button" data-action="close">Cancel</button>
+            <button class="ui-button" id="apply-paper">Apply</button>
+          </div>
+        </section>
+
+        <section id="bin" data-title="Recycle Bin" data-icon="recycle" data-maximize>
+          <div class="bin-contents sunken">
+            <img src="assets/WebSite/icons/recycle.png" alt="">
+            <p>The Recycle Bin is empty.</p>
+          </div>
+          <div class="statusbar"><span>0 object(s)</span><span>0 bytes</span></div>
+        </section>
+
+        <section id="music" data-title="My Music" data-icon="folder">
+          <div class="music-body">
+            <div id="playlist-name"></div>
+            <div id="tracks" class="sunken"></div>
+            <div class="music-actions">
+              <a class="ui-button" id="playlist-link" target="_blank" rel="noopener noreferrer">SoundCloud ↗</a>
+              <button class="ui-button" data-add-files><img src="assets/WebSite/icons/folder-16.png" alt="">Add files…</button>
+            </div>
+            <p id="music-message" role="status">Open a track on SoundCloud or add your own audio files to play them in Webamp.</p>
+          </div>
+        </section>
+
+        <section id="winamp" data-title="Winamp" data-icon="winamp" data-player>
+          <div id="player"></div>
+          <div class="amp-buttons">
+            <button data-open="music" title="View SoundCloud playlist">
+              <svg width="20" height="13" viewBox="0 0 20 13" aria-hidden="true"><path fill="#ff8339" d="M1 7h1v4H1zm2-1h1v6H3zm2-2h1v8H5zm2-1h1v9H7zm2-1c4-2 7 1 7 4 5-1 5 6 1 6H9Z"/></svg>SoundCloud
+            </button>
+            <button data-add-files title="Add audio files from this computer"><span>+</span> Add files</button>
+          </div>
+        </section>
+        <input hidden type="file" id="file-picker" multiple accept="audio/*,.wav,.mp3,.ogg,.m4a,.flac,.opus,.aac">
+
+        <section id="calendar" data-title="Date/Time Properties" data-icon="computer">
+          <div class="calendar-content">
+            <div class="month-nav"><button id="prev-month" class="ui-button" aria-label="Previous month">◀</button><strong id="month"></strong><button id="next-month" class="ui-button" aria-label="Next month">▶</button></div>
+            <div id="dates" class="sunken"></div>
+            <div class="calendar-time"><time id="full-time"></time><button id="today" class="ui-button">Today</button></div>
+          </div>
+        </section>
+
+        <section id="shutdown" data-title="Shut Down Windows" data-icon="shutdown">
+          <div class="shutdown-body"><img src="assets/WebSite/icons/shutdown.png" alt="">Shut down this desktop?</div>
+          <div class="dialog-buttons"><button class="ui-button" id="power-off">Shut Down</button><button class="ui-button" data-action="close">Cancel</button></div>
+        </section>
+      </div>
+
+      <nav id="start-menu" class="menu raised" aria-label="Start menu" hidden>
+        <div class="start-brand" aria-hidden="true"><img src="assets/WebSite/windows98-banner.png" alt="" width="20" height="138" draggable="false"></div>
+        <div id="start-items"></div>
+      </nav>
+      <div id="volume-pop" class="raised" hidden>
+        <label for="system-volume">Volume</label><input id="system-volume" type="range" min="0" max="100" value="75">
+        <label class="check-line"><input type="checkbox" id="mute">Mute</label>
+      </div>
+      <div id="taskbar">
+        <button id="start" class="raised" aria-expanded="false" aria-controls="start-menu">
+          <img alt="" src="assets/WebSite/icons/windows.png">Start
+        </button>
+        <span class="divider"></span>
+        <div id="quick-launch">
+          <button data-open="explorer" title="Launch Internet Explorer" aria-label="Launch Internet Explorer"><img alt="" src="assets/WebSite/icons/explorer-16.png"></button>
+          <button data-open="winamp" title="Launch Winamp" aria-label="Launch Winamp"><img alt="" src="assets/WebSite/icons/winamp-16.png"></button>
+          <button id="show-desktop" title="Show desktop" aria-label="Show desktop"><img alt="" src="assets/WebSite/icons/display-16.png"></button>
+        </div>
+        <span class="divider"></span>
+        <nav id="tasks" aria-label="Taskbar"></nav>
+        <div id="tray">
+          <button id="volume-icon" title="Volume" aria-label="Volume" aria-expanded="false" aria-controls="volume-pop"><img src="assets/WebSite/icons/sound-16.png" alt=""></button>
+          <button id="clock" data-open="calendar"></button>
+        </div>
+      </div>
+      <div id="power-screen" hidden>
+        <p>It’s now safe to turn off your computer.</p>
+        <button class="ui-button" id="restart">Restart</button>
+      </div>
+    </div>
+    <noscript>Для запуска рабочего стола включите JavaScript.</noscript>
+  </main>
+  <div id="entry-screen">
+    <form id="logon-dialog" role="dialog" aria-modal="true" aria-labelledby="logon-title" novalidate autocomplete="off">
+      <header class="caption logon-caption">
+        <span id="logon-title">Welcome To Windows</span>
+        <button type="button" class="caption-control raised logon-help" id="logon-help" title="Help" aria-label="Help">?</button>
+        <button type="button" class="caption-control raised close" id="logon-close" title="Close" aria-label="Close"></button>
+      </header>
+      <div class="logon-body">
+        <img class="logon-icon" src="assets/WebSite/icons/logon.png" alt="" width="32" height="32" draggable="false">
+        <p class="logon-message" id="logon-message">Type a user name and password to log on to Windows.</p>
+        <label for="logon-user" class="logon-user-label">Username</label>
+        <input id="logon-user" class="sunken" type="text" value="" autocomplete="off" autocapitalize="off" spellcheck="false" accesskey="u" autofocus>
+        <label for="logon-password" class="logon-password-label">Password</label>
+        <input id="logon-password" class="sunken" type="password" value="" autocomplete="off" accesskey="p">
+        <div class="logon-actions">
+          <button type="submit" class="ui-button logon-ok" id="logon-ok">OK</button>
+          <button type="button" class="ui-button" id="logon-cancel">Cancel</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</body>
+</html>
